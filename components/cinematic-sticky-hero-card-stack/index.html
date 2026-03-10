@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A-Reece | RCR Essentials</title>
+    <style>
+        :root {
+            --bg-color: #050505; /* Deep Black */
+            --accent-blue: #0047AB; /* Revenge Club Blue */
+            --text-white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto; 
+        }
+
+        /* Live Film grain overlay animation */
+        @keyframes liveNoise {
+            0% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -5%); }
+            20% { transform: translate(-10%, 5%); }
+            30% { transform: translate(5%, -10%); }
+            40% { transform: translate(-5%, 15%); }
+            50% { transform: translate(-10%, 5%); }
+            60% { transform: translate(15%, 0); }
+            70% { transform: translate(0, 10%); }
+            80% { transform: translate(-15%, 0); }
+            90% { transform: translate(10%, 5%); }
+            100% { transform: translate(5%, 0); }
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 9999;
+            /* Rapid stepping creates a live, jittery static effect */
+            animation: liveNoise 0.6s steps(10) infinite; 
+        }
+
+        /* =========================================
+           HERO SECTION (Responsive & Scroll Effect)
+           ========================================= */
+        .hero-wrapper {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            z-index: 1;
+            background-color: var(--bg-color); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            /* Allow background to span the full screen width */
+            background: 
+                linear-gradient(to bottom, rgba(5,5,5,0.4), rgba(5,5,5,0.9)),
+                url('https://hypemagazine.co.za/wp-content/uploads/2023/12/Snapinsta.app_405277045_891614126007603_6117206262750352982_n_1080-750x938.jpg') center 15%/cover no-repeat;
+            color: var(--text-white);
+            filter: contrast(1.15) grayscale(0.2);
+            overflow: hidden;
+            transform-origin: center center;
+            will-change: transform, border-radius, filter;
+        }
+
+        .hero-text-small {
+            position: absolute;
+            font-size: clamp(10px, 1.2vw, 14px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-text-large {
+            position: absolute;
+            font-family: "Impact", "Arial Narrow", sans-serif;
+            /* Adjusted font size and spacing so letters aren't clustered together */
+            font-size: clamp(3.5rem, 12vw, 9.5rem); 
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: 0.04em;
+            margin: 0;
+        }
+
+        /* Loop Text Animation Styling */
+        .loop-text {
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        opacity 0.4s ease, 
+                        filter 0.4s ease;
+            will-change: transform, opacity, filter;
+        }
+
+        /* Base Desktop Positions (Spaced out properly) */
+        .pos-tl { top: 30px; left: 40px; }
+        .pos-tr-1 { top: 30px; right: 40px; text-align: left; }
+        .pos-tr-2 { top: 120px; right: 40px; text-align: left; }
+
+        .pos-la { top: 8vh; left: 12vw; }
+        .pos-ap2r { top: 30vh; left: 4vw; }
+        .pos-ny { top: 52vh; left: 12vw; }
+        .pos-exh { top: 74vh; left: 12vw; }
+
+        .pos-united { top: 48vh; left: 14vw; }
+        .pos-of { top: 64vh; left: 48vw; }
+        .pos-america { top: 84vh; left: 62vw; }
+
+        .pos-bl { bottom: 30px; left: 18vw; }
+        .pos-bc { bottom: 30px; left: 55vw; }
+        .pos-br { bottom: 30px; right: 40px; }
+
+        /* Tablet & Laptop Adjustments */
+        @media (max-width: 1024px) {
+            .hero-text-large { font-size: clamp(3.5rem, 14vw, 8rem); }
+
+            .pos-la { top: 10vh; left: 10vw; }
+            .pos-ap2r { top: 28vh; left: 4vw; }
+            .pos-ny { top: 46vh; left: 10vw; }
+            .pos-exh { top: 64vh; left: 10vw; }
+            
+            .pos-united { top: 42vh; left: 12vw; }
+            .pos-of { top: 56vh; left: 45vw; }
+            .pos-america { top: 78vh; left: 55vw; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .pos-tl { top: 20px; left: 20px; }
+            .pos-tr-1 { top: 20px; right: 20px; }
+            .pos-tr-2 { top: 90px; right: 20px; }
+            .pos-bl { bottom: 20px; left: 10vw; }
+            .pos-bc { bottom: 20px; left: 45vw; }
+            .pos-br { bottom: 20px; right: 20px; }
+
+            .pos-la { top: 15vh; left: 8vw; }
+            .pos-ap2r { top: 30vh; left: 2vw; }
+            .pos-ny { top: 45vh; left: 8vw; }
+            .pos-exh { top: 60vh; left: 8vw; }
+
+            .pos-united { top: 41vh; left: 10vw; }
+            .pos-of { top: 54vh; left: 45vw; }
+            .pos-america { top: 72vh; left: 55vw; }
+        }
+
+        /* =========================================
+           CARD STACK SECTION (Responsive)
+           ========================================= */
+        .card-section {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-color);
+            box-shadow: 0 -20px 50px rgba(0,0,0,0.5);
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            margin-top: -1px; 
+            padding: 100px 20px;
+        }
+
+        .playlist-header {
+            text-align: center;
+            margin-bottom: 60px;
+            z-index: 10;
+        }
+
+        .playlist-subtitle {
+            color: var(--accent-blue);
+            font-size: clamp(10px, 2vw, 14px);
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .playlist-title {
+            font-family: "Impact", "Arial Narrow", sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            letter-spacing: 2px;
+            color: var(--text-white);
+            text-transform: uppercase;
+            margin: 0;
+            line-height: 1;
+        }
+
+        /* Responsive Card Stack Container */
+        .stack-container {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 1 / 1; /* Keeps it perfectly square */
+            perspective: 1000px;
+            touch-action: none; 
+        }
+
+        /* Fallback height for browsers without aspect-ratio support */
+        @supports not (aspect-ratio: 1 / 1) {
+            .stack-container { height: 380px; }
+        }
+
+        @media (max-width: 768px) {
+            .stack-container {
+                max-width: 280px;
+            }
+            @supports not (aspect-ratio: 1 / 1) {
+                .stack-container { height: 280px; }
+            }
+        }
+
+        .card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            padding: clamp(16px, 5vw, 24px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(255,255,255,0.05);
+            color: white;
+            will-change: transform, opacity;
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transform-origin: top center;
+            cursor: grab;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .card.dragging {
+            transition: none;
+            cursor: grabbing;
+        }
+
+        .card.animating-out {
+            transition: transform 0.4s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.4s ease-out;
+            pointer-events: none;
+        }
+
+        /* Inner UI Elements */
+        .card-header {
+            display: inline-block;
+            background: var(--accent-blue);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: clamp(10px, 2.5vw, 12px);
+            font-weight: 700;
+            letter-spacing: 1px;
+            align-self: flex-start;
+            text-transform: uppercase;
+            color: var(--text-white);
+        }
+
+        .card.light-card {
+            color: #000;
+        }
+        .card.light-card .card-header {
+            background: #000;
+            color: #fff;
+            border: none;
+        }
+        .card.light-card .logo-ring {
+            border-color: rgba(0,0,0,0.8);
+        }
+        .card.light-card .logo-ring svg {
+            fill: #000;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-ring {
+            width: clamp(32px, 8vw, 40px);
+            height: clamp(32px, 8vw, 40px);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo-ring svg {
+            width: 40%;
+            height: 40%;
+            fill: white;
+        }
+
+        .card-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .card-title {
+            font-size: clamp(14px, 4vw, 18px);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .card-instructor {
+            font-size: clamp(10px, 2.5vw, 12px);
+            font-weight: 600;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+
+        /* =========================================
+           FOOTER SECTION (Responsive)
+           ========================================= */
+        .social-footer {
+            position: relative;
+            z-index: 2;
+            background-color: var(--bg-color);
+            padding: 20px 20px 80px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(20px, 4vw, 60px);
+        }
+
+        .social-footer a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: clamp(11px, 2vw, 14px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            opacity: 0.5;
+            transition: opacity 0.3s ease, color 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .social-footer a svg {
+            width: clamp(16px, 3vw, 20px);
+            height: clamp(16px, 3vw, 20px);
+            fill: currentColor;
+            transition: transform 0.3s ease;
+        }
+
+        .social-footer a:hover svg {
+            transform: scale(1.15);
+        }
+
+        .social-footer a:hover {
+            opacity: 1;
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <div class="hero-wrapper">
+        <section class="hero" id="hero">
+            <div class="hero-text-small pos-tl">(RCR)</div>
+            <div class="hero-text-small pos-tr-1">A-REECE</div>
+            <div class="hero-text-small pos-tr-2 loop-text" data-words="ART<br>VISION<br>LEGACY|STREAM<br>NEW<br>MUSIC|REVENGE<br>CLUB<br>ONLY">ART<br>VISION<br>LEGACY</div>
+            
+            <div class="hero-text-large pos-la loop-text" data-words="REECE|SLIMES|LEGEND">REECE</div>
+            <div class="hero-text-large pos-ap2r loop-text" data-words="P2:P3|PT. 2|PARADISE">P2:P3</div>
+            <div class="hero-text-large pos-ny loop-text" data-words="RCR|REVENGE|CLUB">RCR</div>
+            <div class="hero-text-large pos-exh loop-text" data-words="24/7.|OUT NOW|LISTEN.">24/7.</div>
+            
+            <div class="hero-text-small pos-united">REVENGE CLUB<br>RECORDS</div>
+            <div class="hero-text-small pos-of">O(F)</div>
+            <div class="hero-text-small pos-america">PRETORIA</div>
+            
+            <div class="hero-text-small pos-bl">P2</div>
+            <div class="hero-text-small pos-bc">DEADLINES</div>
+            <div class="hero-text-small pos-br">PARADISE</div>
+        </section>
+    </div>
+
+    <!-- CARD STACK SECTION -->
+    <section class="card-section">
+        <div class="playlist-header">
+            <div class="playlist-subtitle">Featured Playlist</div>
+            <h2 class="playlist-title">RCR Essentials</h2>
+        </div>
+        <div class="stack-container" id="stack">
+            <!-- Cards will be generated here by JS -->
+        </div>
+    </section>
+
+    <!-- STREAMING LINKS FOOTER -->
+    <footer class="social-footer">
+        <a href="https://open.spotify.com/artist/5p2WgEZUDGOtjipkceH2XJ" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.48.659.24 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.6.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            Spotify
+        </a>
+        <a href="https://music.apple.com/za/artist/a-reece/1036815340" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M14.225 3.738c.613-.762 1.025-1.838.913-2.913-1.013.037-2.15.65-2.788 1.412-.562.663-1.05 1.763-.912 2.813 1.112.088 2.162-.55 2.787-1.312zm3.325 8.762c-.025-2.563 2.088-3.6 2.188-3.65-1.188-1.738-3.038-1.975-3.688-2.012-1.563-.163-3.05 1.012-3.85 1.012-.8 0-2.037-.988-3.325-.963-1.688.025-3.238.975-4.113 2.513-1.787 3.1-1.212 6.55.8 9.462 1.025 1.5 2.225 3.163 3.825 3.113 1.538-.05 2.125-.975 3.975-.975 1.838 0 2.388.975 3.988.95 1.637-.038 2.662-1.5 3.65-2.988 1.15-1.675 1.625-3.3 1.65-3.388-.037-.013-3.088-1.188-3.113-4.075z"/></svg>
+            Apple Music
+        </a>
+        <a href="https://www.youtube.com/channel/UCfT-h8_0n1g9wQo7T2n6GQA" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            YouTube
+        </a>
+    </footer>
+
+    <script>
+        /* =========================================
+           HERO SCROLL EFFECT LOGIC
+           ========================================= */
+        const heroEl = document.getElementById('hero');
+        let isTicking = false;
+
+        window.addEventListener('scroll', () => {
+            if (!isTicking) {
+                window.requestAnimationFrame(() => {
+                    const scrollY = window.scrollY;
+                    const maxScroll = window.innerHeight;
+
+                    if (scrollY <= maxScroll) {
+                        const progress = scrollY / maxScroll;
+                        const scale = 1 - (progress * 0.15); 
+                        const borderRadius = progress * 48; 
+                        const brightness = 1 - (progress * 0.5); 
+
+                        heroEl.style.transform = `scale(${scale})`;
+                        heroEl.style.borderRadius = `${borderRadius}px`;
+                        heroEl.style.filter = `brightness(${brightness}) contrast(1.15) grayscale(0.2)`;
+                    }
+
+                    isTicking = false;
+                });
+                isTicking = true;
+            }
+        });
+
+        /* =========================================
+           HERO TEXT LOOP EFFECT (PREVIEW SLOT MACHINE)
+           ========================================= */
+        const loopTexts = document.querySelectorAll('.loop-text');
+        loopTexts.forEach((el, index) => {
+            const words = el.getAttribute('data-words').split('|');
+            let i = 0;
+            
+            setInterval(() => {
+                // Animate Out (Slide Up & Blur)
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-20px)';
+                el.style.filter = 'blur(8px)';
+                
+                setTimeout(() => {
+                    // Swap Text
+                    i = (i + 1) % words.length;
+                    el.innerHTML = words[i];
+                    
+                    // Prepare for Animate In (Start from bottom)
+                    el.style.transition = 'none'; 
+                    el.style.transform = 'translateY(20px)';
+                    
+                    // Force DOM reflow
+                    void el.offsetWidth;
+                    
+                    // Animate In (Slide to center & Focus)
+                    el.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease, filter 0.4s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                    el.style.filter = 'blur(0)';
+                }, 400); // Matches out-animation duration
+            }, 3000 + (index * 800)); // Staggered loop times (3s base + offset)
+        });
+
+        /* =========================================
+           CARD STACK LOGIC
+           ========================================= */
+        const cardData = [
+            { time: 'TRACK 1', title: 'SNEAKY ME', instructor: 'PROD. MASHBEATZ', bg: 'linear-gradient(135deg, #111, #0047AB)', light: false },
+            { time: 'TRACK 2', title: 'BETTER NOW', instructor: 'REVENGE CLUB', bg: 'linear-gradient(135deg, #222, #333)', light: false },
+            { time: 'TRACK 3', title: 'GOD LAUGHS', instructor: 'PROD. MASHBEATZ', bg: '#FFFFFF', light: true },
+            { time: 'TRACK 4', title: 'DEADLINES', instructor: 'REVENGE CLUB', bg: 'linear-gradient(135deg, #050505, #1a1a1a)', light: false },
+            { time: 'TRACK 5', title: 'PARADISE', instructor: 'A-REECE', bg: 'linear-gradient(135deg, #0047AB, #000000)', light: false }
+        ];
+
+        const stackEl = document.getElementById('stack');
+        let cardElements = [];
+
+        const iconSvg = `
+            <svg viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+        `;
+
+        function initCards() {
+            cardData.slice().reverse().forEach((data, index) => {
+                const card = document.createElement('div');
+                card.className = `card ${data.light ? 'light-card' : ''}`;
+                card.style.background = data.bg;
+
+                card.innerHTML = `
+                    <div class="card-header">${data.time}</div>
+                    <div class="card-footer">
+                        <div class="logo-ring">${iconSvg}</div>
+                        <div class="card-text">
+                            <div class="card-title">${data.title}</div>
+                            <div class="card-instructor">${data.instructor}</div>
+                        </div>
+                    </div>
+                `;
+                stackEl.appendChild(card);
+                cardElements.unshift(card); 
+            });
+
+            updateStack();
+            attachEvents();
+            startAutoPlay();
+        }
+
+        function updateStack() {
+            cardElements.forEach((card, i) => {
+                card.classList.remove('dragging', 'animating-out');
+                card.style.transition = ''; 
+
+                if (i === 0) {
+                    card.style.transform = `translateY(0px) scale(1)`;
+                    card.style.zIndex = 10;
+                    card.style.opacity = 1;
+                } else {
+                    const yOffset = i * -16; 
+                    const scale = 1 - (i * 0.05); 
+                    card.style.transform = `translateY(${yOffset}px) scale(${scale})`;
+                    card.style.zIndex = 10 - i;
+                    card.style.opacity = i > 2 ? 0 : 1 - (i * 0.15); 
+                }
+            });
+        }
+
+        let isDragging = false;
+        let startY = 0;
+        let currentY = 0;
+
+        function attachEvents() {
+            window.addEventListener('pointerdown', handlePointerDown);
+            window.addEventListener('pointermove', handlePointerMove, { passive: false });
+            window.addEventListener('pointerup', handlePointerUp);
+            window.addEventListener('pointercancel', handlePointerUp);
+        }
+
+        function handlePointerDown(e) {
+            const topCard = cardElements[0];
+            if (!topCard.contains(e.target)) return;
+
+            stopAutoPlay();
+            isDragging = true;
+            startY = e.clientY || e.touches?.[0]?.clientY || 0;
+            topCard.classList.add('dragging');
+        }
+
+        function handlePointerMove(e) {
+            if (!isDragging) return;
+            
+            if (e.cancelable) e.preventDefault(); 
+            
+            const y = e.clientY || e.touches?.[0]?.clientY || 0;
+            currentY = y - startY;
+
+            if (currentY < 0) {
+                currentY = currentY * 0.2; 
+            }
+
+            const topCard = cardElements[0];
+            topCard.style.transform = `translateY(${currentY}px) scale(1)`;
+            
+            if (currentY > 0 && cardElements.length > 1) {
+                const progress = Math.min(currentY / 200, 1);
+                const nextCard = cardElements[1];
+                const baseScale = 0.95;
+                const targetScale = 1;
+                const currentScale = baseScale + ((targetScale - baseScale) * progress);
+                const baseYOffset = -16;
+                const targetYOffset = 0;
+                const currentYOffset = baseYOffset + ((targetYOffset - baseYOffset) * progress);
+                
+                nextCard.style.transform = `translateY(${currentYOffset}px) scale(${currentScale})`;
+            }
+        }
+
+        function handlePointerUp(e) {
+            if (!isDragging) return;
+            isDragging = false;
+
+            const topCard = cardElements[0];
+            topCard.classList.remove('dragging');
+
+            const swipeThreshold = 100;
+
+            if (currentY > swipeThreshold) {
+                swipeOutTopCard();
+            } else {
+                updateStack();
+            }
+
+            currentY = 0;
+            startAutoPlay();
+        }
+
+        let autoPlayTimer;
+
+        function startAutoPlay() {
+            clearInterval(autoPlayTimer);
+            autoPlayTimer = setInterval(() => {
+                if (!isDragging && cardElements.length > 1) {
+                    swipeOutTopCard();
+                }
+            }, 3000); 
+        }
+
+        function stopAutoPlay() {
+            clearInterval(autoPlayTimer);
+        }
+
+        function swipeOutTopCard() {
+            const topCard = cardElements[0];
+            topCard.classList.add('animating-out');
+            topCard.style.transform = `translateY(${window.innerHeight}px) scale(0.9) rotate(5deg)`;
+            topCard.style.opacity = '0';
+
+            setTimeout(() => {
+                const removedCard = cardElements.shift();
+
+                removedCard.classList.remove('animating-out');
+                removedCard.style.transition = 'none';
+                removedCard.style.transform = `translateY(-60px) scale(0.7)`;
+                removedCard.style.opacity = '0';
+                
+                cardElements.push(removedCard); 
+                
+                removedCard.offsetHeight;
+
+                updateStack();
+            }, 400); 
+        }
+
+        initCards();
+
+    </script>
+</body>
+</html>
